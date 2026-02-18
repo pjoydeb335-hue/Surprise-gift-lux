@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Lux ✨</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ffd6e0, #ffe9f3, #fff7fb);
+    font-family: 'Segoe UI', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* Card */
+.card {
+    background: rgba(255,255,255,0.95);
+    padding: 40px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 25px 60px rgba(255,105,135,0.25);
+    width: 340px;
+    position: relative;
+    z-index: 10;
+}
+
+h2 {
+    color: #ff5c8a;
+}
+
+input {
+    margin: 8px 0 15px 0;
+    padding: 10px;
+    width: 95%;
+    border-radius: 15px;
+    border: none;
+    background: #fff0f5;
+    text-align: center;
+}
+
+button {
+    padding: 12px 28px;
+    border: none;
+    background: linear-gradient(135deg, #ff7aa2, #ff5c8a);
+    color: white;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+#secret {
+    display: none;
+}
+
+.poem {
+    margin-top: 15px;
+    color: #555;
+    line-height: 1.7;
+    font-size: 16px;
+}
+
+/* Confetti */
+.confetti {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    top: -10px;
+    animation: fall linear forwards;
+    z-index: 1;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="card" id="quiz">
+    <h2>Mini Friendship Quiz ✨</h2>
+
+    <p>What do I usually call you?</p>
+    <input id="q1">
+
+    <p>When did we first talk properly?</p>
+    <input id="q2">
+
+    <p>First letter of my nickname?</p>
+    <input id="q3">
+
+    <p>What do I tease you as?</p>
+    <input id="q4">
+
+    <button onclick="checkAnswers()">Unlock Surprise</button>
+</div>
+
+<div class="card" id="secret">
+    <h2>Hey Lux 🌸</h2>
+
+    <div class="poem">
+        A small surprise,<br><br>
+        Just to make you smile.<br><br>
+        Because good friends<br>
+        deserve cute things once in a while 💖
+    </div>
+</div>
+
+<!-- Music -->
+<audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mp3">
+</audio>
+
+<script>
+let music = document.getElementById("bgMusic");
+
+/* Try autoplay */
+window.addEventListener("load", function () {
+    music.play().catch(() => {
+        console.log("Autoplay blocked, waiting for interaction.");
+    });
+});
+
+/* If blocked, first click starts it */
+document.addEventListener("click", function () {
+    if (music.paused) {
+        music.play();
+    }
+});
+
+/* Quiz logic */
+function checkAnswers() {
+    let score = 0;
+
+    let a1 = document.getElementById("q1").value.toLowerCase();
+    let a2 = document.getElementById("q2").value.toLowerCase();
+    let a3 = document.getElementById("q3").value.toLowerCase();
+    let a4 = document.getElementById("q4").value.toLowerCase();
+
+    if (a1 === "nothing") score++;
+    if (a2 === "3 feb") score++;
+    if (a3 === "j") score++;
+    if (a4 === "papa ki pari") score++;
+
+    if (score >= 3) {
+        document.getElementById("quiz").style.display = "none";
+        document.getElementById("secret").style.display = "block";
+    } else {
+        alert("Hehe… try again 😄");
+    }
+}
+
+/* Continuous Confetti */
+function createConfetti() {
+    let confetti = document.createElement("div");
+    confetti.className = "confetti";
+
+    confetti.style.left = Math.random() * 100 + "vw";
+    confetti.style.background =
+        ["#ff6f91", "#ff85a2", "#ffd166", "#9bf6ff", "#bdb2ff"][
+            Math.floor(Math.random() * 5)
+        ];
+
+    confetti.style.animationDuration = (3 + Math.random() * 2) + "s";
+
+    document.body.appendChild(confetti);
+
+    setTimeout(() => confetti.remove(), 5000);
+}
+
+/* Start raining immediately */
+setInterval(createConfetti, 120);
+</script>
+
+</body>
+</html>
